@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Zero Two router mark">
+  <defs>
+    <linearGradient id="g" x1="25" y1="20" x2="155" y2="165" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff315d"/>
+      <stop offset=".52" stop-color="#ff6f9f"/>
+      <stop offset="1" stop-color="#55dfff"/>
+    </linearGradient>
+    <filter id="s" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="90" cy="90" r="79" fill="#070d1d" stroke="#213b55" stroke-width="4"/>
+  <path d="M40 72 24 24l45 29M140 72l16-48-45 29" fill="#6e1838" stroke="#ff315d" stroke-width="8" stroke-linejoin="round" filter="url(#s)"/>
+  <path d="M45 88c15-27 75-27 90 0-4 36-21 58-45 58S49 124 45 88Z" fill="none" stroke="url(#g)" stroke-width="9"/>
+  <path d="M68 103h44M76 119h28" stroke="#edf7ff" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="90" cy="82" r="8" fill="#55dfff" filter="url(#s)"/>
+</svg>

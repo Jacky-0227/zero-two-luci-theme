@@ -1,0 +1,1083 @@
+/* ZERO_TWO_LUCI_BEGIN */
+:root {
+  --zt-ink: #edf7ff;
+  --zt-muted: #91a7bb;
+  --zt-bg: #050814;
+  --zt-panel: rgba(9, 17, 36, .88);
+  --zt-panel-strong: rgba(7, 13, 29, .96);
+  --zt-border: rgba(99, 209, 255, .19);
+  --zt-red: #ff315d;
+  --zt-pink: #ff6f9f;
+  --zt-cyan: #55dfff;
+  --zt-blue: #128dca;
+  --zt-shadow: 0 16px 45px rgba(0, 0, 0, .35);
+  --zt-surface-0: #050814;
+  --zt-surface-1: #091124;
+  --zt-surface-2: #0d1b36;
+  --zt-text-1: #edf7ff;
+  --zt-text-2: #9fb5c9;
+  --zt-focus: #55dfff;
+  --zt-success: #31d6a1;
+  --zt-warning: #ffb454;
+  --zt-danger: #ff4f72;
+  --zt-z-menu: 900;
+  --zt-z-header: 1000;
+  --zt-z-dropdown: 1100;
+  --zt-z-modal: 10000;
+}
+
+html {
+  width: 100%;
+  max-width: 1920px;
+  color-scheme: dark;
+}
+
+body {
+  width: 100%;
+  color: var(--zt-ink);
+  background:
+    radial-gradient(circle at 86% 9%, rgba(255, 49, 93, .13), transparent 34rem),
+    radial-gradient(circle at 18% 92%, rgba(18, 141, 202, .14), transparent 38rem),
+    var(--zt-bg);
+  font-family: var(--regular-font), "Noto Sans CJK SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  opacity: .28;
+  background-image:
+    linear-gradient(rgba(85, 223, 255, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 49, 93, .04) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+}
+
+a { color: var(--zt-cyan); }
+a:hover { color: #b9f3ff; }
+
+#menubar {
+  color: var(--zt-ink);
+  border-bottom: 1px solid rgba(255, 111, 159, .32);
+  background: linear-gradient(90deg, rgba(5, 9, 22, .98), rgba(20, 8, 29, .96) 58%, rgba(5, 24, 39, .97));
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .28), 0 1px 0 rgba(85, 223, 255, .08) inset;
+}
+
+#menubar .hostname a {
+  color: #fff;
+  letter-spacing: .08em;
+  text-shadow: 0 0 18px rgba(255, 49, 93, .35);
+}
+
+#menubar .hostname a::before {
+  display: inline-block;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-right: .65rem;
+  vertical-align: middle;
+  content: "";
+  background: url("zero-two-luci/logo.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 7px rgba(255, 49, 93, .55));
+}
+
+#menubar .distversion,
+#indicators { color: var(--zt-muted); }
+
+#mainmenu {
+  border-right: 1px solid rgba(255, 49, 93, .24);
+  background-image:
+    linear-gradient(to bottom, rgba(5, 9, 22, .76) 0%, rgba(6, 12, 27, .64) 52%, rgba(7, 11, 26, .34) 100%),
+    url("zero-two-luci/zero-two-sidebar-portrait.jpg");
+  background-position: center, center 3rem;
+  background-repeat: no-repeat;
+  background-size: auto, 100% auto;
+  box-shadow: 10px 0 40px rgba(0, 0, 0, .2);
+}
+
+#mainmenu a {
+  color: #b9c8d7;
+  border-left: 3px solid transparent;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .95);
+  transition: color .16s ease, border-color .16s ease, background .16s ease, transform .16s ease;
+}
+
+#mainmenu a:hover {
+  color: #fff;
+  border-left-color: var(--zt-cyan);
+  background: linear-gradient(90deg, rgba(85, 223, 255, .14), transparent);
+  transform: translateX(2px);
+}
+
+#mainmenu .selected > a,
+#mainmenu .active > a {
+  color: #fff;
+  border-left-color: var(--zt-red);
+  background: linear-gradient(90deg, rgba(255, 49, 93, .28), rgba(255, 111, 159, .07));
+  box-shadow: 0 0 18px rgba(255, 49, 93, .08) inset;
+}
+
+#tabmenu {
+  border-color: var(--zt-border);
+  background: rgba(7, 14, 30, .72);
+}
+
+#tabmenu a,
+.cbi-tabmenu li a { color: var(--zt-muted); }
+
+#tabmenu .active a,
+.cbi-tabmenu .cbi-tab a {
+  color: #fff;
+  border-color: var(--zt-red);
+  background: rgba(255, 49, 93, .12);
+}
+
+#maincontent {
+  color: var(--zt-ink);
+  background: transparent;
+}
+
+#maincontent::before {
+  display: none;
+  min-height: 12rem;
+  margin: 0 0 1.1rem;
+  content: "";
+  border: 1px solid var(--zt-border);
+  border-radius: 15px;
+  background-color: var(--zt-panel-strong);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  box-shadow: var(--zt-shadow), 0 0 0 1px rgba(255, 49, 93, .08) inset;
+}
+
+body[data-page="admin-status-overview"] #maincontent::before {
+  display: block;
+  background-image: linear-gradient(90deg, rgba(5, 9, 22, .12), rgba(5, 9, 22, .05)), url("zero-two-luci/zero-two-dashboard-banner.jpg");
+}
+
+/* LuCI serves the authenticated overview at /cgi-bin/luci/ with an empty
+ * request path, so keep the dashboard artwork visible on that entry route. */
+body[data-page=""]:not(:has(input[name="luci_password"])) #maincontent::before {
+  display: block;
+  background-image: linear-gradient(90deg, rgba(5, 9, 22, .12), rgba(5, 9, 22, .05)), url("zero-two-luci/zero-two-dashboard-banner.jpg");
+}
+
+body[data-page^="admin-network"] #maincontent::before {
+  display: block;
+  background-image: linear-gradient(90deg, rgba(5, 9, 22, .12), rgba(5, 9, 22, .04)), url("zero-two-luci/zero-two-network-banner.jpg");
+}
+
+body[data-page*="firewall"] #maincontent::before {
+  display: block;
+  background-image: linear-gradient(90deg, rgba(5, 9, 22, .08), rgba(5, 9, 22, .03)), url("zero-two-luci/zero-two-firewall-banner.jpg");
+}
+
+body[data-page^="admin-system"] #maincontent::before {
+  display: block;
+  background-image: linear-gradient(90deg, rgba(5, 9, 22, .1), rgba(5, 9, 22, .02)), url("zero-two-luci/zero-two-system-banner.jpg");
+}
+
+body[data-page*="openclash"] #maincontent::before {
+  display: block;
+  background-image: linear-gradient(90deg, rgba(5, 9, 22, .08), rgba(5, 9, 22, .01)), url("zero-two-luci/zero-two-openclash-banner.jpg");
+}
+
+body[data-page*="passwall"] #maincontent::before {
+  display: block;
+  background-image: linear-gradient(90deg, rgba(5, 9, 22, .08), rgba(5, 9, 22, .01)), url("zero-two-luci/zero-two-passwall2-banner.jpg");
+}
+
+body[data-page*="flash"] #maincontent::before,
+body[data-page*="upgrade"] #maincontent::before,
+body[data-page*="attendedsysupgrade"] #maincontent::before {
+  display: block;
+  background-image: linear-gradient(90deg, rgba(5, 9, 22, .08), rgba(5, 9, 22, .02)), url("zero-two-luci/zero-two-recovery-banner.jpg");
+}
+
+.cbi-map,
+.cbi-section,
+.cbi-tabcontainer,
+.ifacebox,
+.modal,
+.dropdown,
+.uci-dropdown {
+  color: var(--zt-ink);
+  border-color: var(--zt-border);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(10, 20, 42, .91), rgba(6, 12, 28, .94));
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .22), 0 1px 0 rgba(255, 255, 255, .025) inset;
+}
+
+.cbi-section > h3,
+.cbi-section > h4,
+.ifacebox-head,
+.table .tr.table-titles,
+.cbi-section-table-titles {
+  color: #fff;
+  border-color: rgba(255, 111, 159, .22);
+  background: linear-gradient(90deg, rgba(255, 49, 93, .13), rgba(85, 223, 255, .06));
+}
+
+.cbi-map-descr,
+.cbi-section-descr,
+.cbi-value-description,
+.th,
+.td,
+.ifacebox-body { color: var(--zt-muted); }
+
+.table,
+.tr,
+.td,
+.th { border-color: rgba(99, 209, 255, .12); }
+
+.tr:nth-child(even) { background: rgba(85, 223, 255, .025); }
+.tr:hover { background: rgba(255, 49, 93, .055); }
+
+input,
+select,
+textarea,
+.cbi-input-text,
+.cbi-input-select,
+.cbi-input-password {
+  color: var(--zt-ink);
+  border-color: rgba(99, 209, 255, .28);
+  border-radius: 8px;
+  background: rgba(3, 9, 22, .82);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .12) inset;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--zt-cyan);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(85, 223, 255, .12), 0 0 18px rgba(85, 223, 255, .08);
+}
+
+.btn,
+.cbi-button {
+  color: #f5fbff;
+  border: 1px solid rgba(85, 223, 255, .28);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(25, 75, 109, .96), rgba(14, 36, 65, .96));
+  box-shadow: 0 7px 18px rgba(0, 0, 0, .2);
+  transition: filter .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+
+.btn:hover,
+.cbi-button:hover {
+  color: #fff;
+  filter: brightness(1.18);
+  transform: translateY(-1px);
+  box-shadow: 0 9px 24px rgba(0, 0, 0, .25), 0 0 16px rgba(85, 223, 255, .1);
+}
+
+.cbi-button-apply,
+.cbi-button-save,
+.cbi-button-positive,
+.btn.primary {
+  border-color: rgba(255, 111, 159, .55);
+  background: linear-gradient(135deg, #db214f, #8e1d55);
+}
+
+.cbi-button-negative,
+.cbi-button-remove,
+.btn.danger { background: linear-gradient(135deg, #a51f42, #50152d); }
+
+.alert-message {
+  color: var(--zt-ink);
+  border: 1px solid rgba(255, 111, 159, .28);
+  border-radius: 10px;
+  background: rgba(72, 18, 43, .72);
+}
+
+.alert-message.success { border-color: rgba(85, 223, 255, .35); background: rgba(6, 66, 80, .55); }
+
+.cbi-progressbar {
+  border-color: rgba(85, 223, 255, .2);
+  border-radius: 99px;
+  background: rgba(1, 5, 15, .78);
+  overflow: hidden;
+}
+
+.cbi-progressbar > div {
+  color: #fff;
+  background: linear-gradient(90deg, var(--zt-red), var(--zt-pink) 45%, var(--zt-cyan));
+  box-shadow: 0 0 18px rgba(255, 49, 93, .35);
+}
+
+.modal {
+  border: 1px solid rgba(255, 111, 159, .38);
+  background: rgba(6, 11, 27, .97);
+  backdrop-filter: blur(18px);
+}
+
+body > .luci,
+footer { color: #6f8499; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #050916; }
+::-webkit-scrollbar-thumb { border: 2px solid #050916; border-radius: 9px; background: linear-gradient(var(--zt-red), var(--zt-cyan)); }
+
+body:has(input[name="luci_password"]) {
+  min-height: 100vh;
+  background:
+    linear-gradient(90deg, rgba(3, 7, 18, .84), rgba(3, 7, 18, .35)),
+    url("zero-two-luci/zero-two-openwrt-background.jpg") center / cover fixed no-repeat;
+}
+
+body:has(input[name="luci_password"])::after { display: none; }
+body:has(input[name="luci_password"]) #mainmenu { display: none; }
+body:has(input[name="luci_password"]) #menubar { background: rgba(4, 9, 22, .76); backdrop-filter: blur(13px); }
+body:has(input[name="luci_password"]) #maincontainer { margin-left: 0; }
+body:has(input[name="luci_password"]) #maincontent {
+  display: flex;
+  min-height: calc(100vh - 7rem);
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: clamp(2rem, 8vw, 9rem);
+}
+
+body:has(input[name="luci_password"]) #maincontent > form {
+  width: min(27rem, calc(100vw - 3rem));
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 111, 159, .38);
+  border-radius: 18px;
+  background: rgba(4, 10, 25, .79);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, .48), 0 0 60px rgba(255, 49, 93, .08);
+  backdrop-filter: blur(20px);
+}
+
+body:has(input[name="luci_password"]) #maincontent > form .cbi-map,
+body:has(input[name="luci_password"]) #maincontent > form .cbi-section {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  #maincontent::before { min-height: 9rem; border-radius: 12px; }
+  #mainmenu { background-size: auto, 120% auto; }
+}
+
+@media (max-width: 600px) {
+  body:has(input[name="luci_password"]) {
+    background-image:
+      linear-gradient(to bottom, rgba(3, 7, 18, .28), rgba(3, 7, 18, .82) 56%, rgba(3, 7, 18, .98)),
+      url("zero-two-luci/zero-two-mobile-login.jpg");
+    background-position: center top;
+    background-size: cover;
+  }
+
+  body:has(input[name="luci_password"]) #maincontent {
+    min-height: calc(100vh - 4.6rem);
+    align-items: flex-end;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  body:has(input[name="luci_password"]) #maincontent > form {
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 1rem;
+  }
+
+  #maincontent::before { min-height: 7rem; }
+  .cbi-section,
+  .cbi-map { border-radius: 9px; }
+}
+
+/* -------------------------------------------------------------------------
+ * Full-shell compatibility and accessibility pass
+ * ---------------------------------------------------------------------- */
+
+#maincontainer,
+#maincontent,
+#maincontent > *,
+#maincontent > form > *,
+#maincontent > #view {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#maincontent {
+  width: 100%;
+}
+
+#maincontent::before {
+  box-sizing: border-box;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* The base theme hides keyboard skip links completely. */
+.skiplink {
+  position: fixed;
+  top: .5rem;
+  left: .5rem;
+  z-index: calc(var(--zt-z-modal) + 1);
+  display: block;
+  margin: 0;
+  transform: translateY(-160%);
+  transition: transform .15s ease-out;
+}
+
+.skiplink:focus-within {
+  transform: translateY(0);
+}
+
+.skiplink span {
+  display: inline-block;
+}
+
+.skiplink a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  margin-right: .4rem;
+  padding: .5rem .75rem;
+  color: var(--zt-surface-0);
+  border-radius: 8px;
+  background: var(--zt-focus);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  font-weight: 700;
+}
+
+:where(a, button, input, select, textarea, .btn, .cbi-button):focus-visible {
+  outline: 2px solid var(--zt-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(85, 223, 255, .13), 0 0 22px rgba(85, 223, 255, .12);
+}
+
+#menubar > *,
+#menubar .hostname,
+#menubar .distversion {
+  min-width: 0;
+}
+
+#menubar .hostname a,
+#menubar .distversion {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Route-specific art keeps the visual system coherent beyond the overview. */
+body[data-page^="admin-status"] #maincontent::before {
+  display: block;
+  background-image: linear-gradient(90deg, rgba(5, 9, 22, .1), rgba(5, 9, 22, .03)), url("zero-two-luci/zero-two-dashboard-banner.jpg");
+}
+
+body[data-page*="status-routes"] #maincontent::before,
+body[data-page*="diagnostic"] #maincontent::before {
+  background-image: linear-gradient(90deg, rgba(5, 9, 22, .1), rgba(5, 9, 22, .03)), url("zero-two-luci/zero-two-network-banner.jpg");
+}
+
+body[data-page*="iptables"] #maincontent::before,
+body[data-page*="nftables"] #maincontent::before {
+  background-image: linear-gradient(90deg, rgba(5, 9, 22, .08), rgba(5, 9, 22, .03)), url("zero-two-luci/zero-two-firewall-banner.jpg");
+}
+
+body[data-page*="processes"] #maincontent::before,
+body[data-page*="syslog"] #maincontent::before,
+body[data-page*="dmesg"] #maincontent::before,
+body[data-page*="logs"] #maincontent::before {
+  background-image: linear-gradient(90deg, rgba(5, 9, 22, .1), rgba(5, 9, 22, .03)), url("zero-two-luci/zero-two-system-banner.jpg");
+}
+
+/* Outer CBI maps and tab containers are layout, not nested cards. */
+#maincontent > .cbi-map,
+#maincontent > form > .cbi-map,
+.cbi-tabcontainer,
+.network-status-table,
+fieldset:not(.cbi-section) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.cbi-section > h3,
+.cbi-section > h4 {
+  margin-bottom: .75rem;
+  padding: .55rem .75rem;
+  border-radius: 10px 10px 0 0;
+  line-height: 1.3;
+}
+
+.td,
+td,
+.ifacebox-body {
+  color: var(--zt-text-1);
+}
+
+.th,
+th,
+.cbi-map-descr,
+.cbi-tab-descr,
+.cbi-section-descr,
+.cbi-value-description {
+  color: var(--zt-text-2);
+}
+
+.table,
+table {
+  min-width: 0;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.cbi-map,
+.cbi-section,
+.cbi-tabcontainer,
+fieldset,
+.cbi-value,
+.cbi-value-field,
+.control-group {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cbi-value-description,
+.cbi-section-descr,
+.cbi-map-descr,
+.td,
+td {
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tr:hover,
+  tr:hover {
+    background: rgba(255, 49, 93, .055);
+  }
+}
+
+pre,
+code,
+samp,
+kbd,
+var {
+  color: #d9f4ff;
+  font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+pre {
+  max-width: 100%;
+  padding: .75rem;
+  border: 1px solid rgba(99, 209, 255, .25);
+  border-radius: 9px;
+  background: #030916;
+  box-shadow: none;
+  overflow: auto;
+  line-height: 1.55;
+  tab-size: 4;
+}
+
+input,
+select,
+textarea,
+.cbi-input-text,
+.cbi-input-select,
+.cbi-input-password,
+.cbi-dropdown:not(.btn):not(.cbi-button),
+.cbi-dynlist {
+  max-width: 100%;
+  border-color: rgba(99, 209, 255, .5);
+}
+
+::placeholder {
+  color: #91a7bb;
+  opacity: 1;
+}
+
+input[readonly],
+textarea[readonly] {
+  color: var(--zt-text-2);
+  background: rgba(17, 31, 55, .72);
+  cursor: default;
+}
+
+input[disabled],
+select[disabled],
+textarea[disabled],
+button[disabled],
+.btn[disabled],
+.btn.disabled,
+.cbi-dropdown[disabled] {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
+.cbi-input-invalid,
+.cbi-input-invalid:focus {
+  border-color: var(--zt-danger) !important;
+  box-shadow: 0 0 0 2px rgba(255, 79, 114, .2);
+}
+
+.btn,
+.cbi-button,
+button {
+  touch-action: manipulation;
+}
+
+.btn:active,
+.cbi-button:active,
+button:active {
+  filter: brightness(.92);
+  transform: translateY(0);
+}
+
+.cbi-page-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .5rem;
+  border-color: rgba(99, 209, 255, .2);
+}
+
+.alert-message.info {
+  border-color: rgba(85, 223, 255, .55);
+  background: rgba(8, 55, 78, .9);
+}
+
+.alert-message.warning {
+  border-color: rgba(255, 180, 84, .62);
+  background: rgba(84, 49, 9, .9);
+}
+
+.alert-message.danger {
+  border-color: rgba(255, 79, 114, .65);
+  background: rgba(91, 18, 40, .92);
+}
+
+.alert-message.success {
+  border-color: rgba(49, 214, 161, .58);
+  background: rgba(7, 69, 62, .9);
+}
+
+.cbi-dropdown[open] > ul.dropdown {
+  z-index: var(--zt-z-dropdown);
+  color: var(--zt-text-1);
+  border: 1px solid rgba(99, 209, 255, .38);
+  background: #081329;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .42);
+}
+
+.cbi-dropdown[open] > ul.dropdown > li[selected] {
+  color: #fff;
+  background: rgba(255, 49, 93, .22);
+}
+
+.cbi-dropdown[open] > ul.dropdown > li.focus,
+.cbi-dropdown[open] > ul.dropdown > li:hover {
+  color: #fff;
+  background: rgba(85, 223, 255, .14);
+}
+
+#modal_overlay {
+  z-index: var(--zt-z-modal);
+}
+
+#modal_overlay > .modal {
+  width: min(80rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: clamp(1rem, 5vh, 4rem) auto;
+  border: 0;
+  background: #06101f;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .62);
+  backdrop-filter: none;
+  overflow: auto;
+}
+
+.cbi-progressbar {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+body > .luci,
+footer {
+  color: #8298ac;
+}
+
+#tabmenu,
+.cbi-tabmenu {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .18rem .35rem;
+}
+
+#tabmenu a,
+.cbi-tabmenu > li > a {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  padding: .24rem .45rem;
+  border-radius: 7px 7px 0 0;
+  line-height: 1.25;
+}
+
+/* Third-party pages keep their own grids, but inherit the 02 tokens. */
+body[data-page*="openclash"] #cbi-openclash,
+body[data-page*="passwall"] .cbi-map {
+  box-sizing: border-box;
+  width: 100% !important;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline: 0;
+}
+
+body[data-page*="openclash"] .cbi-section,
+body[data-page*="passwall"] .cbi-section {
+  min-width: 0;
+  max-width: 100%;
+}
+
+html body .oc,
+html[data-darkmode="true"] body .oc {
+  --bg-white: rgba(10, 19, 40, .96);
+  --bg-light: rgba(11, 23, 47, .92);
+  --bg-gray: rgba(7, 15, 33, .94);
+  --text-primary: #edf7ff;
+  --text-secondary: #9cb2c7;
+  --text-title: #fff;
+  --border-color: rgba(85, 223, 255, .25);
+  --border-light: rgba(99, 209, 255, .17);
+  --hover-bg: rgba(85, 223, 255, .08);
+  --primary-color: #55dfff;
+  --success-color: #31d6a1;
+  --tip-color: #ffb454;
+  --error-color: #ff4f72;
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, .2);
+  --shadow-md: 0 16px 42px rgba(0, 0, 0, .28);
+  color: var(--zt-ink);
+}
+
+.oc,
+.oc .main-cards-container,
+.oc .main-card,
+.oc .announcement-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.oc .main-cards-container {
+  width: 100%;
+  margin-inline: 0;
+}
+
+.oc .main-card,
+.oc .announcement-card,
+.oc .sub-card {
+  border-color: rgba(99, 209, 255, .17);
+}
+
+body[data-page*="openclash"] #maincontent::before,
+body[data-page*="passwall"] #maincontent::before {
+  min-height: clamp(6.75rem, 9vw, 9.25rem);
+  margin-bottom: .85rem;
+  background-position: center 42%;
+}
+
+body:has(input[name="luci_password"]) #maincontent {
+  min-height: calc(100dvh - 7rem);
+}
+
+@media only screen and (min-width: 801px) {
+  #menubar {
+    gap: 1rem;
+    padding: 0 1rem;
+  }
+
+  #maincontainer {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  #mainmenu {
+    flex: 0 0 clamp(11.5rem, 13vw, 12.75rem);
+    width: clamp(11.5rem, 13vw, 12.75rem);
+    min-width: clamp(11.5rem, 13vw, 12.75rem);
+    max-width: clamp(11.5rem, 13vw, 12.75rem);
+    min-height: calc(100vh - 70px);
+    background-color: #071224;
+    background-size: 100% 100%, 100% auto;
+  }
+
+  #mainmenu > div {
+    width: 100%;
+  }
+
+  #mainmenu a {
+    display: block;
+    padding: .14rem .34rem;
+    border-radius: 0 7px 7px 0;
+    line-height: 1.36;
+  }
+
+  #maincontent {
+    flex: 1 1 auto;
+    max-width: calc(100% - clamp(11.5rem, 13vw, 12.75rem));
+    padding: 1rem clamp(.8rem, 1.4vw, 1.5rem) 0;
+  }
+}
+
+@media only screen and (max-width: 1200px) and (min-width: 801px) {
+  #mainmenu {
+    flex-basis: 11.5rem;
+    width: 11.5rem;
+    min-width: 11.5rem;
+    max-width: 11.5rem;
+  }
+
+  #maincontent {
+    max-width: calc(100% - 11.5rem);
+  }
+
+  .oc .main-cards-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media only screen and (max-width: 800px) {
+  html,
+  body {
+    max-width: 100%;
+  }
+
+  #menubar {
+    min-height: 70px;
+  }
+
+  #menubar .hostname a {
+    font-size: clamp(1rem, 5vw, 1.35rem);
+    letter-spacing: .035em;
+  }
+
+  #maincontainer,
+  #maincontent {
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  #mainmenu {
+    top: 70px;
+    bottom: 0;
+    width: min(82vw, 18rem);
+    min-width: 0;
+    height: auto;
+    background-color: #071224;
+    background-size: 100% 100%, 100% auto;
+    box-shadow: 18px 0 48px rgba(0, 0, 0, .48);
+  }
+
+  #mainmenu.active {
+    max-width: min(82vw, 18rem);
+  }
+
+  #maincontent {
+    padding: .6rem;
+  }
+
+  #maincontent::before,
+  body[data-page*="openclash"] #maincontent::before,
+  body[data-page*="passwall"] #maincontent::before {
+    min-height: clamp(5rem, 24vw, 7.5rem);
+    margin-bottom: .65rem;
+    border-radius: 10px;
+  }
+
+  #tabmenu,
+  .cbi-tabmenu {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #tabmenu > *,
+  .cbi-tabmenu > li {
+    flex: 0 0 auto;
+  }
+
+  #mainmenu a,
+  #tabmenu a,
+  .cbi-tabmenu > li > a,
+  .btn,
+  .cbi-button,
+  button,
+  input[type="submit"] {
+    min-height: 44px;
+  }
+
+  input:not([type]),
+  input[type="text"],
+  input[type="password"],
+  input[type="search"],
+  input[type="url"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea,
+  .cbi-dropdown:not(.btn):not(.cbi-button),
+  .cbi-dynlist {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 1rem;
+  }
+
+  .cbi-page-actions {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .cbi-page-actions > * {
+    flex: 1 1 10rem;
+  }
+
+  .control-group {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .control-group > * {
+    flex: 1 1 10rem;
+  }
+
+  #maincontent .table,
+  #maincontent table,
+  #maincontent > #view {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body[data-page*="openclash"] .oc .icon-btn,
+  body[data-page*="openclash"] .oc .close-btn {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+  }
+
+  body:has(input[name="luci_password"]) #maincontent {
+    min-height: calc(100dvh - 70px);
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  td[data-title] {
+    box-sizing: border-box;
+    min-height: 2.35rem;
+    padding: .42rem .35rem .42rem 38% !important;
+  }
+
+  td[data-title]::before {
+    position: absolute;
+    top: .42rem;
+    left: .45rem;
+    display: block;
+    width: calc(38% - .8rem);
+    content: attr(data-title);
+    color: #d7e8f6;
+    font-weight: 650;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  td[data-title]::after {
+    display: none;
+  }
+
+  .nft-rules {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .nft-rules .table-titles {
+    display: none !important;
+  }
+
+  .nft-rules .tr:not(.table-titles) {
+    display: grid !important;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .45rem;
+    margin-bottom: .55rem;
+    padding: .65rem;
+    border: 1px solid rgba(99, 209, 255, .14);
+    border-radius: 10px;
+    background: rgba(6, 14, 31, .78);
+  }
+
+  .nft-rules .td {
+    display: block !important;
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100%;
+    padding: .15rem 0 !important;
+  }
+
+  .nft-rules .td + .td {
+    padding-top: .5rem !important;
+    border-top: 1px solid rgba(255, 111, 159, .18);
+  }
+
+  .nft-rules .ifacebadge {
+    max-width: 100%;
+    margin: .12rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+  }
+}
+
+@media only screen and (max-width: 800px) and (max-height: 500px) {
+  #maincontent::before {
+    min-height: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skiplink,
+  #mainmenu a,
+  #mainmenu li > ul,
+  .btn,
+  .cbi-button,
+  .cbi-tabmenu,
+  .fade-in,
+  .fade-out {
+    transition: none !important;
+  }
+
+  #mainmenu a:hover,
+  .btn:hover,
+  .cbi-button:hover {
+    transform: none;
+  }
+
+  .fade-in,
+  .fade-out {
+    animation: none !important;
+  }
+
+  .spinning::before {
+    animation-duration: 1s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+/* ZERO_TWO_LUCI_END */

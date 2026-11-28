@@ -1,0 +1,11 @@
+*.log
+*.img
+*.img.gz
+*.tar.gz
+*.zip
+*.key
+*.pem
+*.ovpn
+.env
+.env.*
+*.bak
